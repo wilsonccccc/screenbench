@@ -14,6 +14,7 @@
 [![Live Studio](https://img.shields.io/badge/Live_Studio-109_Systems_%2B_88_Motions-E4C441?style=for-the-badge&labelColor=111113)](https://screenbench.dev/studio/?lang=en)
 [![npm version](https://img.shields.io/npm/v/screenbench?style=for-the-badge&color=2563EB&label=npm)](https://www.npmjs.com/package/screenbench)
 [![MCP Tools](https://img.shields.io/badge/MCP_Tools-21_Native_Tools-7C3AED?style=for-the-badge)](https://screenbench.dev/en/guides/connect-mcp-claude-code-cursor.html)
+[![Glama MCP Server](https://glama.ai/mcp/servers/xintu1314/screenbench/badges/score.svg)](https://glama.ai/mcp/servers/xintu1314/screenbench)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](./LICENSE)
 
 [**🌐 Official Site**](https://screenbench.dev/en/) · [**✨ Live Studio (109 Styles)**](https://screenbench.dev/studio/?lang=en) · [**⚡ 88 Micro-Motions**](https://screenbench.dev/en/motions/) · [**🎬 8 App Motion Suites**](https://screenbench.dev/en/app-motions/) · [**📖 Changelog**](https://screenbench.dev/en/changelog.html) · [**🇨🇳 简体中文文档**](./README.zh-CN.md)
@@ -383,6 +384,14 @@ Pass `platform: "pc"` (or `"web"` / `"datascreen"`) when calling `create_project
 
 Not at all. You can browse, click through live screens, copy AI prompts, and test all 88 micro-motions + 8 app motion suites directly in your browser at [screenbench.dev/studio](https://screenbench.dev/studio/?lang=en).
 </details>
+
+### Inspect & Try Online on Glama
+
+Browse ScreenBench's 21 MCP tools, verify its quality score, or test the server interactively before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector):
+
+<a href="https://glama.ai/mcp/servers/xintu1314/screenbench">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/xintu1314/screenbench/badge" alt="ScreenBench MCP server on Glama" />
+</a>
 
 ### Deep-Dive Guides & Resources
 
