@@ -63,6 +63,27 @@
 
 ---
 
+## 📊 可复现开源基准实测：6 屏漂移审计 & WebGL2 帧率遥测
+
+不用只看口号——直接克隆本仓库，执行零依赖脚本 `node benchmarks/6-screen-finance-app/audit.mjs`，即可在 1 秒内复验 **ClearLedger 6 屏移动端金融 App（`390×844`）** 的结构一致性数据（[查看全部源码与实测详情 →](./benchmarks/6-screen-finance-app/README.md)）：
+
+<p align="center">
+  <a href="./benchmarks/6-screen-finance-app/README.md">
+    <img src="./benchmarks/6-screen-finance-app/benchmark-compare.webp" alt="ClearLedger 6 屏 AI UI 一致性对比实测" width="960" />
+  </a>
+</p>
+
+| 实测指标（6 屏 · `390×844`） | Arm A · 纯 Prompt 基线 | Arm B · ScreenBench MCP |
+| --- | ---: | ---: |
+| 屏幕内硬编码 Hex 颜色种类 | `53` 种（共 `110` 处） | **`0`**（共 `0` 处） |
+| Design Tokens（`var(--*)`）合规率 | `0%`（`0` 处引用） | **`100%`**（`51` 处引用） |
+| 页面背景 / 底栏高度 / H1 字号 / 字体栈种类 | `6` / `5` / `6` / `6` | **`1` / `1` / `1` / `1`** |
+| 单屏重复内联 CSS 体积 | `7,213 B`（共享 `0 B`） | **`1,441 B`**（共享 `5,189 B`） |
+
+**WebGL2 液态玻璃实机遥测（[`webgl2-results.json`](./benchmarks/6-screen-finance-app/webgl2-results.json)）：** 全部 14 个独立光学组件 **Gzip 仅 `4.7–5.7 KB`**（原始 `11.4–14.4 KB`，中位数 `5.3 KB`）、`0` 外部依赖、`14/14` 复用 **1 个**共享离屏 `WebGL2RenderingContext`；在 Apple M1 Pro Chrome 160 上 **6 个液态玻璃并行拖拽**（180 帧实证 `1,086` 次 `gl.drawArrays`）中位帧率 **`120.5 FPS`（`p95 = 9.3 ms`）** *（官方可复现桌面基准，欢迎提交多模型与真机移动端 PR）*。
+
+---
+
 ## 🏆 Pro 商业版精选案例实景预览
 
 > 以下全部展示案例均取自 **ScreenBench Pro 商业版** 真实作品。点击任意卡片可直接查看该套设计系统的多屏详情与规范，或前往 **[screenbench.dev/studio](https://screenbench.dev/studio/)** 在线交互体验全部 **109 套风格**、**88 个微动效** 与 **8 套全应用动效**。

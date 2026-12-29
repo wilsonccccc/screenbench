@@ -1,0 +1,436 @@
+{
+  "benchmark": "ScreenBench WebGL2 Liquid Glass Runtime & Payload Benchmark",
+  "measuredAt": "2026-12-29T10:27:50.639Z",
+  "methodology": "Isolated Chromium harness mounting real ScreenBench WebGL2 Liquid Glass components inside Shadow DOM containers (360x240 CSS px @ DPR 2 = 720x480 backing pixels) using the exact production runtime. All 6 shaders share 1 pooled offscreen WebGL2RenderingContext (window.__abLG) to avoid browser context limits. Instrumented HTMLCanvasElement.prototype.getContext + gl.drawArrays to confirm real GPU shader draws with zero mount errors. Measured on macOS Apple M1 Pro desktop GPU (120Hz ProMotion display); iPhone Safari and mid-range Android devices were NOT physically tested in this run.",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "hardwareConcurrency": 8,
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 2
+    },
+    "glVendor": "Google Inc. (Apple)",
+    "glRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+  },
+  "payloadSummary": {
+    "totalLiquidGlassComponents": 14,
+    "rawBytesMin": 11676,
+    "rawBytesMedian": 12938,
+    "rawBytesMax": 14716,
+    "gzipBytesMin": 4836,
+    "gzipBytesMedian": 5388,
+    "gzipBytesMax": 5882,
+    "externalDependencies": 0,
+    "capsDevicePixelRatioAt2Count": 14,
+    "webgl2NullGuardCount": 14,
+    "sharesSingleWebgl2ContextCount": 14,
+    "builtInReducedMotionGuardCount": 0
+  },
+  "componentsTestedSimultaneously": [
+    "optics-toggle",
+    "optics-scrubber",
+    "optics-capsule",
+    "optics-loupe",
+    "optics-crown",
+    "optics-droplets"
+  ],
+  "runtimeScenarios": {
+    "oneShaderAmbient": {
+      "verifiedActiveCanvases": 1,
+      "mountErrorCount": 0,
+      "glContextsCreated": 1,
+      "canvasDetails": [
+        {
+          "id": "optics-toggle",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        }
+      ],
+      "cpuThrottleRate": 1,
+      "samples": 180,
+      "webgl2DrawCallsDuringWindow": 181,
+      "drawCallsPerFrame": 1.01,
+      "p50FrameMs": 8.3,
+      "p95FrameMs": 9.2,
+      "p99FrameMs": 9.4,
+      "maxFrameMs": 24,
+      "avgFrameMs": 8.43,
+      "medianFps": 120.5,
+      "avgFps": 118.7,
+      "framesOver16_7ms": 1,
+      "framesOver25ms": 0,
+      "framesOver33_3ms": 0
+    },
+    "oneShaderInteractive": {
+      "verifiedActiveCanvases": 1,
+      "mountErrorCount": 0,
+      "glContextsCreated": 1,
+      "canvasDetails": [
+        {
+          "id": "optics-toggle",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        }
+      ],
+      "cpuThrottleRate": 1,
+      "samples": 180,
+      "webgl2DrawCallsDuringWindow": 181,
+      "drawCallsPerFrame": 1.01,
+      "p50FrameMs": 8.3,
+      "p95FrameMs": 9.1,
+      "p99FrameMs": 9.3,
+      "maxFrameMs": 9.4,
+      "avgFrameMs": 8.34,
+      "medianFps": 120.5,
+      "avgFps": 119.9,
+      "framesOver16_7ms": 0,
+      "framesOver25ms": 0,
+      "framesOver33_3ms": 0
+    },
+    "sixConcurrentAmbient": {
+      "verifiedActiveCanvases": 6,
+      "mountErrorCount": 0,
+      "glContextsCreated": 1,
+      "canvasDetails": [
+        {
+          "id": "optics-toggle",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-scrubber",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-capsule",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-loupe",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-crown",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-droplets",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        }
+      ],
+      "cpuThrottleRate": 1,
+      "samples": 180,
+      "webgl2DrawCallsDuringWindow": 1086,
+      "drawCallsPerFrame": 6.03,
+      "p50FrameMs": 8.3,
+      "p95FrameMs": 9.3,
+      "p99FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "avgFrameMs": 8.47,
+      "medianFps": 120.5,
+      "avgFps": 118,
+      "framesOver16_7ms": 2,
+      "framesOver25ms": 0,
+      "framesOver33_3ms": 0
+    },
+    "sixConcurrentInteractive": {
+      "verifiedActiveCanvases": 6,
+      "mountErrorCount": 0,
+      "glContextsCreated": 1,
+      "canvasDetails": [
+        {
+          "id": "optics-toggle",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-scrubber",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-capsule",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-loupe",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-crown",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-droplets",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        }
+      ],
+      "cpuThrottleRate": 1,
+      "samples": 180,
+      "webgl2DrawCallsDuringWindow": 1086,
+      "drawCallsPerFrame": 6.03,
+      "p50FrameMs": 8.3,
+      "p95FrameMs": 9.3,
+      "p99FrameMs": 9.4,
+      "maxFrameMs": 9.4,
+      "avgFrameMs": 8.33,
+      "medianFps": 120.5,
+      "avgFps": 120,
+      "framesOver16_7ms": 0,
+      "framesOver25ms": 0,
+      "framesOver33_3ms": 0
+    },
+    "sixConcurrentInteractive4xCpuThrottle": {
+      "verifiedActiveCanvases": 6,
+      "mountErrorCount": 0,
+      "glContextsCreated": 1,
+      "canvasDetails": [
+        {
+          "id": "optics-toggle",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-scrubber",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-capsule",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-loupe",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-crown",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        },
+        {
+          "id": "optics-droplets",
+          "hasCanvas": true,
+          "canvasW": 720,
+          "canvasH": 480
+        }
+      ],
+      "cpuThrottleRate": 4,
+      "samples": 180,
+      "webgl2DrawCallsDuringWindow": 1086,
+      "drawCallsPerFrame": 6.03,
+      "p50FrameMs": 8.3,
+      "p95FrameMs": 16.5,
+      "p99FrameMs": 17.3,
+      "maxFrameMs": 25.1,
+      "avgFrameMs": 8.98,
+      "medianFps": 120.5,
+      "avgFps": 111.3,
+      "framesOver16_7ms": 6,
+      "framesOver25ms": 1,
+      "framesOver33_3ms": 0
+    }
+  },
+  "allComponentsPayload": [
+    {
+      "id": "optics-toggle",
+      "nameEn": "Optics Toggle",
+      "rawBytes": 12982,
+      "gzipBytes": 5378,
+      "rawKB": 12.68,
+      "gzipKB": 5.25,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-scrubber",
+      "nameEn": "Lens Scrubber",
+      "rawBytes": 13397,
+      "gzipBytes": 5489,
+      "rawKB": 13.08,
+      "gzipKB": 5.36,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-capsule",
+      "nameEn": "Curvature Button",
+      "rawBytes": 12499,
+      "gzipBytes": 5232,
+      "rawKB": 12.21,
+      "gzipKB": 5.11,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-pinch",
+      "nameEn": "Pinch Clear Bar",
+      "rawBytes": 13458,
+      "gzipBytes": 5697,
+      "rawKB": 13.14,
+      "gzipKB": 5.56,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-segment",
+      "nameEn": "Lens Segment",
+      "rawBytes": 12859,
+      "gzipBytes": 5455,
+      "rawKB": 12.56,
+      "gzipKB": 5.33,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-waveform",
+      "nameEn": "Waveform Lens",
+      "rawBytes": 13257,
+      "gzipBytes": 5526,
+      "rawKB": 12.95,
+      "gzipKB": 5.4,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-loupe",
+      "nameEn": "Optical Loupe",
+      "rawBytes": 12567,
+      "gzipBytes": 5210,
+      "rawKB": 12.27,
+      "gzipKB": 5.09,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-crown",
+      "nameEn": "Crystal Crown",
+      "rawBytes": 12535,
+      "gzipBytes": 5232,
+      "rawKB": 12.24,
+      "gzipKB": 5.11,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-merge",
+      "nameEn": "Magnetic Merge",
+      "rawBytes": 12894,
+      "gzipBytes": 5382,
+      "rawKB": 12.59,
+      "gzipKB": 5.26,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-stepper",
+      "nameEn": "Tilt Stepper",
+      "rawBytes": 12880,
+      "gzipBytes": 5394,
+      "rawKB": 12.58,
+      "gzipKB": 5.27,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-droplets",
+      "nameEn": "Tri-Body Droplets",
+      "rawBytes": 11676,
+      "gzipBytes": 4836,
+      "rawKB": 11.4,
+      "gzipKB": 4.72,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-rating",
+      "nameEn": "Droplet Rating",
+      "rawBytes": 12991,
+      "gzipBytes": 5367,
+      "rawKB": 12.69,
+      "gzipKB": 5.24,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-fab-menu",
+      "nameEn": "Fab Fluid Menu",
+      "rawBytes": 14716,
+      "gzipBytes": 5882,
+      "rawKB": 14.37,
+      "gzipKB": 5.74,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    },
+    {
+      "id": "optics-rail-confirm",
+      "nameEn": "Target Rail Confirm",
+      "rawBytes": 13676,
+      "gzipBytes": 5685,
+      "rawKB": 13.36,
+      "gzipKB": 5.55,
+      "capsDprAt2": true,
+      "hasWebgl2NullGuard": true,
+      "sharesSingleWebgl2Context": true,
+      "hasBuiltInReducedMotionGuard": false
+    }
+  ]
+}

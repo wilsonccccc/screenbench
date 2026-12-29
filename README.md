@@ -64,6 +64,27 @@ When you prompt an AI coding agent for *"a clean modern app UI"*, screen 1 looks
 
 ---
 
+## 📊 Reproducible Benchmark: 6-Screen UI Drift & WebGL2 Runtime
+
+Don't take "zero AI slop" on faith. Clone this repo and run the zero-dependency structural audit (`node benchmarks/6-screen-finance-app/audit.mjs`) across all 12 screens of our **ClearLedger (`390×844`)** controlled benchmark ([full files & methodology →](./benchmarks/6-screen-finance-app/README.md)):
+
+<p align="center">
+  <a href="./benchmarks/6-screen-finance-app/README.md">
+    <img src="./benchmarks/6-screen-finance-app/benchmark-compare.webp" alt="ClearLedger 6-Screen AI UI Consistency Benchmark" width="960" />
+  </a>
+</p>
+
+| Metric (6 Screens · `390×844`) | Arm A · Prompt Only | Arm B · ScreenBench MCP |
+| --- | ---: | ---: |
+| Unique hardcoded hex colors in screens | `53` (`110` total refs) | **`0`** (`0` refs) |
+| Design-token (`var(--*)`) compliance | `0%` (`0` refs) | **`100%`** (`51` refs) |
+| Distinct backgrounds / nav heights / H1 sizes / font stacks | `6` / `5` / `6` / `6` | **`1` / `1` / `1` / `1`** |
+| Per-screen inline CSS duplication | `7,213 B` (`0 B` shared) | **`1,441 B`** (`+ 5,189 B` shared) |
+
+**WebGL2 Liquid Glass Telemetry ([`webgl2-results.json`](./benchmarks/6-screen-finance-app/webgl2-results.json)):** All 14 standalone optical shaders measure **`4.7–5.7 KB` gzipped** (`11.4–14.4 KB` raw, median `5.3 KB`), `0` external deps, `14/14` pool a **single** shared `WebGL2RenderingContext`, and held **`120.5` median FPS (`p95 = 9.3 ms`)** with **6 concurrent shaders** (`1,086` verified `gl.drawArrays` calls / 180 frames) on Apple M1 Pro Chrome 160 *(first-party desktop reference; community mobile & multi-model PRs welcome)*.
+
+---
+
 ## 🏆 Pro Commercial Edition Showcases
 
 > All previews below come directly from **ScreenBench Pro** commercial systems. Click any card to inspect its live multi-screen specs, or play with all **109 systems**, **88 micro-motions**, and **8 full-app motion suites** online at **[screenbench.dev/studio](https://screenbench.dev/studio/?lang=en)**.

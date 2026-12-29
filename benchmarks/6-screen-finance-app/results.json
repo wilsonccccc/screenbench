@@ -1,0 +1,41 @@
+{
+  "benchmark": "ClearLedger 6-Screen Mobile Finance App (390x844)",
+  "auditedAt": "2026-12-29T10:29:26.136Z",
+  "arms": {
+    "baseline": {
+      "arm": "baseline-prompt-only",
+      "screens": 6,
+      "sharedStylesheets": [],
+      "uniqueHardcodedHexInScreens": 53,
+      "hardcodedColorRefsInScreens": 110,
+      "cssVarTokenRefs": 0,
+      "tokenCompliancePct": 0,
+      "distinctScreenBackgrounds": 6,
+      "distinctCardBorderRadii": 4,
+      "distinctBottomNavHeights": 5,
+      "distinctH1FontSizes": 6,
+      "distinctFontStacks": 6,
+      "perScreenInlineCssBytes": 7213,
+      "sharedCssBytes": 0
+    },
+    "withScreenBench": {
+      "arm": "with-screenbench-mcp",
+      "screens": 6,
+      "sharedStylesheets": [
+        "layout.css",
+        "tokens.css"
+      ],
+      "uniqueHardcodedHexInScreens": 0,
+      "hardcodedColorRefsInScreens": 0,
+      "cssVarTokenRefs": 51,
+      "tokenCompliancePct": 100,
+      "distinctScreenBackgrounds": 1,
+      "distinctCardBorderRadii": 1,
+      "distinctBottomNavHeights": 1,
+      "distinctH1FontSizes": 1,
+      "distinctFontStacks": 1,
+      "perScreenInlineCssBytes": 1441,
+      "sharedCssBytes": 5189
+    }
+  }
+}
